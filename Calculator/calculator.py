@@ -1,4 +1,5 @@
 import tkinter as tk
+from calculator_logic import calculate
 
 class Calculator(tk.Tk):
     def __init__(self):
@@ -55,7 +56,7 @@ class Calculator(tk.Tk):
     def on_button_click(self, char):
         if char == "=":
             try:
-                result = str(eval(self.equation))
+                result = calculate(self.equation)
                 self.display.delete(0, tk.END)
                 self.display.insert(tk.END, result)
                 self.equation = result

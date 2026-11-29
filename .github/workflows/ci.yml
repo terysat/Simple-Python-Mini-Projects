@@ -1,0 +1,36 @@
+# Continuous Integration workflow for Calculator
+name: Calculator CI
+
+# Run automatically when code is pushed or a pull request is opened
+on:
+  push:
+  pull_request:
+
+# Permissions needed to read the repository
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository code
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # Check Python files for syntax errors
+      - name: Build Calculator
+        run: |
+          python -m py_compile Calculator/calculator.py Calculator/calculator_logic.py
+
+      # Execute the 5 unit tests
+      - name: Run Unit Tests
+        run: |
+          python -m unittest discover -s Calculator -p "test_calculator.py" -v
